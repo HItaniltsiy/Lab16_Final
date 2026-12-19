@@ -37,6 +37,23 @@ OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
 
 Starter-ийн [JaCoCo CSV](results/jacoco-start.csv)-д 18 мөр хамрагдаж, 0 мөр орхигдсон. Засварын дараах PIT ажиллуулалтаар амьд мутант үлдээгүй. Нас болон бүлгийн хэмжээг заагийн хоёр талаас шалгасан тохиолдлууд харьцуулалтын мутантуудыг, нэмэгдэл болон хөнгөлөлтийн яг үнийг шалгасан тохиолдлууд арифметикийн мутантуудыг барьсан. [PR #2](https://github.com/HItaniltsiy/Lab16_Final/pull/2)-т давтан ажиллуулалтын гаралтыг хадгалсан.
 
+
+### Мутант устгасан жишээнүүд
+
+Доорх жишээнүүдийг PIT-ийн `target/pit-reports/mn.edu.must.sqat/TicketPricing.java.html` тайлан, JUnit-ийн бодит параметрүүдтэй тулгасан.
+
+| Мутантын өөрчлөлт | Мутантыг илрүүлэх тест ба хүлээгдэх үр дүн |
+|---|---|
+| `age < 6` → `age <= 6` | `basePriceAtBoundaries(6, 5000)` — 5000-ийн оронд 0 гарна. |
+| `age <= 17` → `age < 17` | `basePriceAtBoundaries(17, 5000)` — 5000-ийн оронд 10000 гарна. |
+| `age >= 65` → `age > 65` | `basePriceAtBoundaries(65, 4000)` — 4000-ийн оронд 10000 гарна. |
+| `groupSize >= 10` → `groupSize > 10` | `groupDiscountWeekday()` болон `finalPriceAtGroupAndWeekendBoundaries(30, false, 10, 8500)` — 8500-ийн оронд 10000 гарна. |
+| `groupSize < 1` → `groupSize <= 1` | `weekendCostsMore()` болон `finalPriceAtGroupAndWeekendBoundaries(30, false, 1, 10000)` — зөвшөөрөгдсөн бүлэгт exception гарна. |
+| `price * 120 / 100` дахь `*` → `/` | `weekendCostsMore()` болон `finalPriceAtGroupAndWeekendBoundaries(30, true, 9, 12000)` — 12000-ийн оронд бүхэл хуваалтаар 0 гарна. |
+| `price * 120 / 100` дахь сүүлийн `/` → `*` | `finalPriceAtGroupAndWeekendBoundaries(30, true, 10, 10200)` — 10200-ийн оронд 102000000 гарна. |
+
+PIT-ийн [эцсийн текст гаралт](results/pit-after.txt) нь заагийн 7/7, арифметикийн 4/4 мутант устсаныг батална. Starter-ийн 8 тест насны зарим ангийн дундах утга, exception болон бүлгийн хөнгөлөлтийг шалгасан. Амралтын өдөр үнэ өсөхийг `assertTrue`-гаар шалгасан тул өсөлтийн яг 20 хувийг баталгаажуулж чадаагүй. Шинэ тестүүд заагийн яг утга, нэмэгдэл ба хөнгөлөлтийн хосолсон үнийг шалгаснаар нийт 31 мутантыг бүгдийг устгасан.
+
 ## Git хамгаалалт
 
 `main`-д идэвхтэй ruleset нь PR, ногоон `build`, суурь салбарын шинэ хувилбар, force push хориглох нөхцөлтэй. Ганцаарчилсан review-д шаардах approval-ийн тоо 0. [Ruleset-ийн гаралт](results/main-rules.txt) болон [татгалзсан push](results/direct-push-rejected.txt)-ийг хадгалсан. Хамгаалалт идэвхжихээс өмнөх туршилтаар файлын өөрчлөлтгүй нэг commit `main`-д орсон. Хамгаалалт идэвхжсэний дараах оролдлогыг GitHub `GH013` алдаагаар татгалзсан.
