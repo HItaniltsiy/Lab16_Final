@@ -1,0 +1,10 @@
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/HItaniltsiy/Lab16_Final/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "build" is expected.        
+remote: 
+To https://github.com/HItaniltsiy/Lab16_Final
+ ! [remote rejected] 1dbfb2bb719712a20c4634dc391e5091e33e611b -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/HItaniltsiy/Lab16_Final'
